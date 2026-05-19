@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>ISO Standards Training | Global Centre for Education Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  font-family: 'DM Sans', sans-serif; background: #F9F6F0; color: #1C1C1E; min-height: 100vh;
+  -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+}
+
+/* HEADER */
+header { background: #1C1C1E; padding: 28px 20px 24px; }
+.logo-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 50px; padding: 5px 14px 5px 6px; margin-bottom: 16px; }
+.logo-dot { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg,#4A90E2,#7B68EE); display: flex; align-items: center; justify-content: center; font-size: 12px; color: white; font-weight: 700; flex-shrink: 0; }
+.logo-text { color: rgba(255,255,255,0.7); font-size: 12px; font-weight: 500; letter-spacing: 0.3px; }
+header h1 { font-family: 'Playfair Display', serif; font-size: 28px; color: white; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
+header h1 span { color: #A8C4E8; }
+header p { color: rgba(255,255,255,0.5); font-size: 14px; font-weight: 300; line-height: 1.5; }
+
+/* MAIN */
+main { padding: 24px 16px 80px; max-width: 900px; margin: 0 auto; }
+
+/* HOME PAGE */
+.page { display: none; }
+.page.active { display: block; }
+
+.section-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #8A8A9A; margin-bottom: 14px; }
+
+/* STANDARD CARDS */
+.std-cards { display: flex; flex-direction: column; gap: 12px; }
+.std-card {
+  background: white;
+  border: 2px solid #E0DDD6;
+  border-radius: 14px;
+  padding: 20px 18px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.std-card:active { transform: scale(0.98); }
+.std-card .top-bar { height: 4px; border-radius: 2px; margin-bottom: 14px; }
+.std-card-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.std-card-text { flex: 1; }
+.std-badge { font-size: 11px; font-weight: 700; border: 1.5px solid; border-radius: 5px; padding: 2px 9px; display: inline-block; margin-bottom: 8px; font-family: 'Playfair Display', serif; }
+.std-card h2 { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: #1C1C1E; line-height: 1.3; margin-bottom: 6px; }
+.std-card p { font-size: 12.5px; color: #5A5A6A; line-height: 1.6; font-weight: 300; }
+.std-card .meta { font-size: 11px; color: #9A9AAA; margin-top: 8px; font-weight: 500; }
+.std-chevron { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 4px; }
+.std-chevron svg { width: 16px; height: 16px; stroke: white; fill: none; stroke-width: 2.5; }
+
+/* DETAIL PAGE */
+.back-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: #8A8A9A; cursor: pointer; margin-bottom: 20px; background: none; border: none; padding: 8px 0; touch-action: manipulation; }
+.back-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+.std-header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid #E0DDD6; }
+.std-header-bar { width: 5px; height: 48px; border-radius: 4px; flex-shrink: 0; }
+.std-header h2 { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: #1C1C1E; line-height: 1.2; }
+.std-header span { font-size: 12px; color: #8A8A9A; display: block; margin-top: 3px; }
+
+/* CLAUSE GROUPS */
+.clause-group { margin-bottom: 24px; }
+.group-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; border-radius: 5px; padding: 4px 10px; display: inline-block; margin-bottom: 10px; }
+
+/* CLAUSE ITEMS */
+.clause-item { background: white; border: 1.5px solid #E0DDD6; border-radius: 10px; margin-bottom: 8px; overflow: hidden; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.clause-trigger { display: flex; align-items: center; gap: 10px; padding: 13px 14px; min-height: 52px; }
+.clause-num { font-size: 11px; font-weight: 700; color: white; border-radius: 5px; padding: 3px 9px; white-space: nowrap; flex-shrink: 0; font-family: 'Playfair Display', serif; }
+.clause-name { font-size: 13px; font-weight: 500; color: #1C1C1E; flex: 1; line-height: 1.35; }
+.clause-arrow { font-size: 18px; flex-shrink: 0; color: #C0C0CC; transition: transform 0.2s ease; display: inline-block; line-height: 1; }
+.clause-item.open .clause-arrow { transform: rotate(180deg); }
+
+.clause-body { display: none; padding: 0 14px 16px; border-top: 1px solid #F0EDE8; }
+.clause-item.open .clause-body { display: block; }
+
+.synopsis-box { border-radius: 8px; padding: 14px 16px; margin-top: 13px; border-left: 3px solid; }
+.synopsis-tag { font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 7px; }
+.synopsis-text { font-size: 13px; color: #3A3A4A; line-height: 1.75; }
+.synopsis-text strong { color: #1C1C1E; font-weight: 600; }
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; }
+.tag { font-size: 10.5px; background: white; border: 1px solid; border-radius: 20px; padding: 3px 10px; font-weight: 500; }
+
+/* FOOTER */
+footer { text-align: center; padding: 20px 16px; font-size: 11.5px; color: #9A9AAA; border-top: 1px solid #E0DDD6; margin-top: 20px; line-height: 1.6; }
+footer strong { color: #5A5A6A; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge">
+    <div class="logo-dot">G</div>
+    <span class="logo-text">Global Centre for Education Excellence</span>
+  </div>
+  <h1>ISO Standards<br><span>Training Reference</span></h1>
+  <p>Tap a standard to explore all clauses. Tap any clause for a synopsis.</p>
+</header>
+
+<main>
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+    <div class="section-label" style="margin-top:8px;">Select a Standard</div>
+    <div class="std-cards">
+
+      <div class="std-card" onclick="showStandard('9001')" role="button" tabindex="0">
+        <div class="top-bar" style="background:#1B4F8A;"></div>
+        <div class="std-card-inner">
+          <div class="std-card-text">
+            <div class="std-badge" style="color:#1B4F8A; border-color:#1B4F8A;">ISO 9001 : 2015</div>
+            <h2>Quality Management Systems</h2>
+            <p>Framework for consistent quality in products and services, built on the PDCA cycle and risk-based thinking to enhance customer satisfaction.</p>
+            <p class="meta">📋 Clauses 4 – 10 &nbsp;·&nbsp; 38 sub-clauses</p>
+          </div>
+          <div class="std-chevron" style="background:#1B4F8A;">
+            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="std-card" onclick="showStandard('45001')" role="button" tabindex="0">
+        <div class="top-bar" style="background:#8B2E16;"></div>
+        <div class="std-card-inner">
+          <div class="std-card-text">
+            <div class="std-badge" style="color:#8B2E16; border-color:#8B2E16;">ISO 45001 : 2018</div>
+            <h2>Occupational Health &amp; Safety</h2>
+            <p>Requirements for an OH&amp;S management system to prevent work-related injury and ill health, and provide safe and healthy workplaces.</p>
+            <p class="meta">📋 Clauses 4 – 10 &nbsp;·&nbsp; 35 sub-clauses</p>
+          </div>
+          <div class="std-chevron" style="background:#8B2E16;">
+            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="std-card" onclick="showStandard('21001')" role="button" tabindex="0">
+        <div class="top-bar" style="background:#1A5C3A;"></div>
+        <div class="std-card-inner">
+          <div class="std-card-text">
+            <div class="std-badge" style="color:#1A5C3A; border-color:#1A5C3A;">ISO 21001 : 2018</div>
+            <h2>Educational Organizations</h2>
+            <p>Management system standard for educational organizations, focused on meeting the needs of learners and other beneficiaries through effective processes.</p>
+            <p class="meta">📋 Clauses 4 – 10 &nbsp;·&nbsp; 38 sub-clauses</p>
+          </div>
+          <div class="std-chevron" style="background:#1A5C3A;">
+            <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DETAIL PAGE -->
+  <div id="page-detail" class="page">
+    <button class="back-btn" onclick="goHome()">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Standards
+    </button>
+    <div id="detail-content"></div>
+  </div>
+
+</main>
+
+<footer>
+  <strong>Global Schools Group</strong><br>
+  Internal Auditor Workshop &nbsp;·&nbsp; ISO 9001 &nbsp;·&nbsp; ISO 45001 &nbsp;·&nbsp; ISO 21001<br>
+  For internal trainee use only
+</footer>
+
+<script>
+var STANDARDS = {
+
+"9001": {
+  label: "ISO 9001:2015",
+  title: "Quality Management Systems — Requirements",
+  color: "#1B4F8A", light: "#EBF1FA",
+  groups: [
+    { name: "Clause 4 — Context of the Organization", clauses: [
+      { num:"4.1", name:"Understanding the Organization and its Context", text:"<strong>The organization shall determine external and internal issues</strong> relevant to its purpose and strategic direction that affect its ability to achieve the intended results of its QMS. These issues — positive and negative — must be monitored and reviewed regularly.", keys:["External issues","Internal issues","Strategic direction","Ongoing monitoring"] },
+      { num:"4.2", name:"Needs and Expectations of Interested Parties", text:"<strong>Identify all interested parties relevant to the QMS</strong> — such as students, parents, regulators, and staff — and determine their requirements. Monitor and review this information to keep the QMS aligned with stakeholder needs.", keys:["Interested parties","Stakeholder requirements","Monitor & review"] },
+      { num:"4.3", name:"Determining the Scope of the QMS", text:"<strong>Define the boundaries and applicability of the QMS</strong> considering context, interested party requirements, and the products and services offered. The scope must be documented, state what is covered, and justify any exclusions.", keys:["QMS boundaries","Documented scope","Justified exclusions"] },
+      { num:"4.4", name:"Quality Management System and its Processes", text:"<strong>Establish, implement, maintain and continually improve the QMS</strong> including all needed processes and their interactions. Determine inputs, outputs, sequence, criteria, resources, responsibilities, risks, and retain documented information to support process operation.", keys:["Process approach","Process interactions","Documented information","Continual improvement"] },
+    ]},
+    { name: "Clause 5 — Leadership", clauses: [
+      { num:"5.1.1", name:"Leadership and Commitment — General", text:"<strong>Top management must personally demonstrate leadership and commitment to the QMS</strong> by taking accountability for its effectiveness, integrating it into business processes, promoting risk-based thinking, ensuring resources are available, and communicating the importance of quality management.", keys:["Top management accountability","QMS integration","Resource provision","Risk-based thinking"] },
+      { num:"5.1.2", name:"Customer Focus", text:"<strong>Top management must ensure customer and regulatory requirements are determined and consistently met,</strong> risks to customer satisfaction are identified and addressed, and focus on enhancing customer satisfaction is maintained at all times.", keys:["Customer requirements","Statutory requirements","Customer satisfaction"] },
+      { num:"5.2.1", name:"Establishing the Quality Policy", text:"<strong>Top management shall establish a Quality Policy</strong> appropriate to the organization's context, providing a framework for quality objectives and including commitments to satisfy applicable requirements and continually improve the QMS.", keys:["Quality policy","Strategic alignment","Commitment to improvement"] },
+      { num:"5.2.2", name:"Communicating the Quality Policy", text:"<strong>The Quality Policy must be documented, communicated and understood</strong> throughout the organization, and be available to relevant interested parties. It must be applied in practice — not merely displayed on a wall.", keys:["Documented policy","Communication","Staff understanding","Available to stakeholders"] },
+      { num:"5.3", name:"Organizational Roles, Responsibilities and Authorities", text:"<strong>Top management shall assign, communicate and ensure understanding of responsibilities and authorities</strong> for all relevant roles — including ensuring QMS conformance, delivering process outputs, reporting performance, and maintaining QMS integrity during changes.", keys:["Role assignment","Authority","QMS conformance","Performance reporting"] },
+    ]},
+    { name: "Clause 6 — Planning", clauses: [
+      { num:"6.1", name:"Actions to Address Risks and Opportunities", text:"<strong>Determine risks and opportunities that need to be addressed</strong> to give assurance the QMS achieves its results, enhance desirable effects, and prevent undesired effects. Actions shall be proportionate to the potential impact on conformity of products and services.", keys:["Risk identification","Opportunity planning","Proportionate action","QMS assurance"] },
+      { num:"6.2", name:"Quality Objectives and Planning to Achieve Them", text:"<strong>Establish measurable quality objectives at relevant functions and levels,</strong> consistent with the Quality Policy and taking into account applicable requirements. For each objective, determine what will be done, resources needed, who is responsible, timeline, and how results will be evaluated.", keys:["Measurable objectives","Consistent with policy","Action planning","Evaluation of results"] },
+      { num:"6.3", name:"Planning of Changes", text:"<strong>When changes to the QMS are needed, carry them out in a planned manner,</strong> considering the purpose and consequences of the change, the integrity of the QMS, availability of resources, and reallocation of responsibilities and authorities.", keys:["Planned changes","Consequences","QMS integrity","Resource reallocation"] },
+    ]},
+    { name: "Clause 7 — Support", clauses: [
+      { num:"7.1.1", name:"Resources — General", text:"<strong>Determine and provide all resources needed</strong> for the establishment, implementation, maintenance and continual improvement of the QMS. Consider capabilities and constraints of existing internal resources and what must be obtained from external providers.", keys:["Resource determination","Internal resources","External providers"] },
+      { num:"7.1.2", name:"People", text:"<strong>Determine and provide the persons necessary</strong> for effective implementation of the QMS and for the operation and control of its processes. The right number and competence of people must be in place at all times.", keys:["Staffing","Competent people","Process operation"] },
+      { num:"7.1.3", name:"Infrastructure", text:"<strong>Determine, provide and maintain the infrastructure</strong> necessary for process operation and conformity of products and services — including buildings, utilities, equipment, hardware, software, transportation, and information and communication technology.", keys:["Buildings","Equipment","IT systems","Transport resources"] },
+      { num:"7.1.4", name:"Environment for the Operation of Processes", text:"<strong>Provide and maintain the environment necessary for process operation,</strong> covering social factors (non-discriminatory, calm), psychological factors (stress-reducing, burnout prevention), and physical factors (temperature, lighting, hygiene, noise). The suitable environment is a combination of these.", keys:["Social environment","Psychological wellbeing","Physical conditions"] },
+      { num:"7.1.5", name:"Monitoring and Measuring Resources", text:"<strong>Provide resources to ensure valid and reliable monitoring and measurement results.</strong> Where measurement traceability is required, measuring equipment must be calibrated or verified at specified intervals, identified, and protected from damage or deterioration that would invalidate results.", keys:["Measurement validity","Calibration","Traceability","Equipment maintenance"] },
+      { num:"7.1.6", name:"Organizational Knowledge", text:"<strong>Determine and maintain the knowledge necessary for process operation and product/service conformity.</strong> Protect against knowledge loss through staff turnover, capture and share undocumented knowledge, and acquire new knowledge as organizational needs and trends change.", keys:["Knowledge retention","Knowledge sharing","Staff turnover protection","Trend awareness"] },
+      { num:"7.2", name:"Competence", text:"<strong>Determine the competence needed for persons whose work affects QMS performance.</strong> Ensure people are competent based on education, training or experience; take action to acquire competence where gaps exist; evaluate effectiveness of actions; and retain documented evidence of competence.", keys:["Competence determination","Training","Education","Evidence of competence"] },
+      { num:"7.3", name:"Awareness", text:"<strong>Ensure all persons doing work under the organization's control are aware</strong> of the Quality Policy, relevant quality objectives, their contribution to QMS effectiveness, and the implications of not conforming to QMS requirements.", keys:["Policy awareness","Objective awareness","QMS contribution","Non-conformance consequences"] },
+      { num:"7.4", name:"Communication", text:"<strong>Determine all internal and external communications relevant to the QMS,</strong> specifying what will be communicated, when, with whom, how, and who is responsible for communicating it.", keys:["Internal communication","External communication","Who communicates what","Timing"] },
+      { num:"7.5.1", name:"Documented Information — General", text:"<strong>The QMS shall include documented information required by this standard</strong> plus any additional documented information the organization determines is necessary for QMS effectiveness. The extent varies by organization size, process complexity, and staff competence.", keys:["Required documentation","Necessary records","QMS effectiveness"] },
+      { num:"7.5.2", name:"Creating and Updating Documented Information", text:"<strong>When creating and updating documented information, ensure appropriate identification</strong> (title, date, author, reference number), format (language, software, graphics, media), and that it is reviewed and approved for suitability and adequacy before use.", keys:["Document identification","Format & media","Review & approval","Version control"] },
+      { num:"7.5.3", name:"Control of Documented Information", text:"<strong>Control all required documented information to ensure it is available, suitable, and protected</strong> where and when needed. Address distribution, access, retrieval, storage, preservation, change control, retention and disposition. Protect evidence of conformity from unintended alteration.", keys:["Availability","Protection","Version control","Retention & disposition"] },
+    ]},
+    { name: "Clause 8 — Operation", clauses: [
+      { num:"8.1", name:"Operational Planning and Control", text:"<strong>Plan, implement and control all processes needed to meet product and service requirements.</strong> Establish criteria for processes and acceptance, determine resources, implement controls, and maintain documented information to confirm processes were carried out as planned. Control planned and unintended changes.", keys:["Process criteria","Acceptance criteria","Documented evidence","Change control"] },
+      { num:"8.2.1", name:"Customer Communication", text:"<strong>Establish effective communication with customers</strong> covering: providing product and service information, handling enquiries and orders including changes, obtaining customer feedback and complaints, handling customer property, and establishing contingency action requirements where relevant.", keys:["Product information","Enquiry handling","Customer feedback","Complaints"] },
+      { num:"8.2.2", name:"Determining Requirements for Products and Services", text:"<strong>Define the requirements for products and services to be offered,</strong> including applicable statutory and regulatory requirements and those the organization considers necessary. Verify that the organization can actually meet the claims it makes about its offerings.", keys:["Statutory requirements","Regulatory requirements","Organizational requirements","Meeting claims"] },
+      { num:"8.2.3", name:"Review of Requirements for Products and Services", text:"<strong>Conduct a review before committing to supply products and services</strong> to confirm the ability to meet customer-specified, unstated, organizational, and statutory requirements. Retain documented information of review results and any new requirements identified.", keys:["Pre-supply review","Customer requirements","Documented review results","Requirement resolution"] },
+      { num:"8.2.4", name:"Changes to Requirements for Products and Services", text:"<strong>When product or service requirements change, ensure relevant documented information is amended</strong> and relevant persons are made aware of the changed requirements in a timely and controlled manner.", keys:["Change management","Document amendment","Awareness of changes"] },
+      { num:"8.3.1", name:"Design and Development — General", text:"<strong>Establish, implement and maintain a design and development process</strong> appropriate to the nature of products and services, to ensure their subsequent effective provision.", keys:["Design process","Development process","Appropriate to context"] },
+      { num:"8.3.2", name:"Design and Development Planning", text:"<strong>Determine the stages, controls, and resources for design and development,</strong> considering nature and complexity, required reviews, verification and validation activities, responsibilities, resource needs, customer involvement, and documented information needed to demonstrate requirements have been met.", keys:["Design stages","Verification","Validation","Roles & responsibilities","Customer involvement"] },
+      { num:"8.3.3", name:"Design and Development Inputs", text:"<strong>Determine requirements essential for the specific products and services being designed,</strong> including functional and performance requirements, statutory and regulatory requirements, and standards committed to. Inputs must be complete, unambiguous, and conflicts resolved. Retain documented information.", keys:["Functional requirements","Regulatory inputs","Standards","Complete & unambiguous"] },
+      { num:"8.3.4", name:"Design and Development Controls", text:"<strong>Apply controls to ensure design and development results are defined, reviewed, verified and validated.</strong> Reviews evaluate ability to meet requirements; verification ensures outputs meet inputs; validation ensures products meet intended use. Retain documented information of all activities.", keys:["Design reviews","Verification","Validation","Problem resolution","Documented activities"] },
+      { num:"8.3.5", name:"Design and Development Outputs", text:"<strong>Ensure design and development outputs meet input requirements,</strong> are adequate for subsequent provision of products and services, include acceptance criteria, and specify characteristics essential for intended purpose and safe provision. Retain documented information on outputs.", keys:["Meet input requirements","Acceptance criteria","Essential characteristics","Safe provision"] },
+      { num:"8.3.6", name:"Design and Development Changes", text:"<strong>Identify, review and control design and development changes</strong> made during or after design to ensure no adverse impact on conformity to requirements. Retain documented information on changes, review results, authorization of changes, and actions taken to prevent adverse impacts.", keys:["Change identification","Change review","Authorization","Adverse impact prevention"] },
+      { num:"8.4.1", name:"Control of External Providers — General", text:"<strong>Ensure externally provided processes, products and services conform to requirements.</strong> Determine and apply criteria for evaluation, selection, performance monitoring, and re-evaluation of external providers. Retain documented information of these activities and any necessary actions.", keys:["External provider control","Evaluation criteria","Selection","Performance monitoring","Re-evaluation"] },
+      { num:"8.4.2", name:"Type and Extent of Control", text:"<strong>Ensure externally provided processes, products and services do not adversely affect ability to deliver conforming outputs.</strong> Define controls to apply to external providers and their outputs, considering potential impact. Determine necessary verification activities.", keys:["Control definition","Impact assessment","Verification activities","Conforming outputs"] },
+      { num:"8.4.3", name:"Information for External Providers", text:"<strong>Communicate requirements clearly to external providers</strong> including: processes, products and services to be provided; approval requirements; competence and qualification of persons; how the provider interacts with the organization; and performance monitoring activities.", keys:["Requirements communication","Approval requirements","Competence requirements","Performance monitoring"] },
+      { num:"8.5.1", name:"Control of Production and Service Provision", text:"<strong>Implement production and service provision under controlled conditions,</strong> including documented information defining characteristics and results to be achieved, suitable monitoring and measuring resources, measurement at appropriate stages, suitable infrastructure and environment, competent persons, and prevention of human error.", keys:["Controlled conditions","Documented information","Measurement activities","Competent persons","Human error prevention"] },
+      { num:"8.5.2", name:"Identification and Traceability", text:"<strong>Use suitable means to identify outputs throughout production and service provision.</strong> Identify the status of outputs with respect to monitoring and measurement requirements. Control unique identification where traceability is a requirement and retain necessary documented information.", keys:["Output identification","Traceability","Monitoring status","Documented information"] },
+      { num:"8.5.3", name:"Property Belonging to Customers or External Providers", text:"<strong>Exercise care with customer or external provider property while under the organization's control.</strong> Identify, verify, protect and safeguard such property. When property is lost, damaged, or unsuitable, report to the owner and retain documented information of what occurred.", keys:["Customer property","Protect & safeguard","Loss reporting","Documented information"] },
+      { num:"8.5.4", name:"Preservation", text:"<strong>Preserve outputs during production and service provision</strong> to the extent necessary to ensure conformity to requirements. Preservation includes identification, handling, contamination control, packaging, storage, transmission or transportation, and protection.", keys:["Handling","Contamination control","Packaging","Storage","Transportation protection"] },
+      { num:"8.5.5", name:"Post-Delivery Activities", text:"<strong>Meet requirements for post-delivery activities</strong> considering statutory and regulatory requirements, potential undesired consequences, nature and intended lifetime of the product or service, customer requirements, and customer feedback. This can include warranties, maintenance services, and recycling.", keys:["Warranty","Maintenance","Customer feedback","Regulatory requirements","Intended lifetime"] },
+      { num:"8.5.6", name:"Control of Changes", text:"<strong>Review and control changes for production and service provision</strong> to ensure continuing conformity with requirements. Retain documented information describing the results of the review, the person authorizing the change, and any necessary actions arising.", keys:["Change review","Authorization","Conformity maintenance","Documented results"] },
+      { num:"8.6", name:"Release of Products and Services", text:"<strong>Implement planned arrangements at appropriate stages to verify product and service requirements have been met</strong> before release to the customer. Release shall not proceed until satisfactorily completed unless approved by a relevant authority. Retain documented information of release with conformity evidence and traceability.", keys:["Release criteria","Verification","Conformity evidence","Authorized release","Traceability"] },
+      { num:"8.7", name:"Control of Nonconforming Outputs", text:"<strong>Identify and control outputs that do not conform to requirements</strong> to prevent unintended use or delivery. Take appropriate action — correction, segregation, informing the customer, or concession. Verify conformity when corrected. Retain documented information describing the nonconformity, actions taken, and authority for the decision.", keys:["Nonconformity identification","Correction","Segregation","Customer notification","Concession"] },
+    ]},
+    { name: "Clause 9 — Performance Evaluation", clauses: [
+      { num:"9.1.1", name:"Monitoring, Measurement, Analysis and Evaluation — General", text:"<strong>Determine what needs to be monitored and measured, the methods, when to perform monitoring and measurement, and when to analyse and evaluate results.</strong> Evaluate the performance and effectiveness of the QMS and retain appropriate documented information as evidence of results.", keys:["What to monitor","Methods","When to measure","Performance evaluation","Evidence retention"] },
+      { num:"9.1.2", name:"Customer Satisfaction", text:"<strong>Monitor customers' perceptions of the degree to which their needs and expectations have been fulfilled.</strong> Determine methods for obtaining, monitoring and reviewing this information — including surveys, feedback on products and services, meetings, market-share analysis, compliments, and warranty claims.", keys:["Customer perceptions","Satisfaction monitoring","Feedback methods","Surveys","Review of information"] },
+      { num:"9.1.3", name:"Analysis and Evaluation", text:"<strong>Analyse and evaluate data from monitoring and measurement</strong> to evaluate conformity of products and services, degree of customer satisfaction, QMS performance and effectiveness, effectiveness of planning, actions taken to address risks and opportunities, external provider performance, and need for QMS improvements.", keys:["Conformity evaluation","Customer satisfaction","QMS effectiveness","Risk action effectiveness","Provider performance"] },
+      { num:"9.2", name:"Internal Audit", text:"<strong>Conduct internal audits at planned intervals</strong> to determine whether the QMS conforms to the organization's own requirements and to this standard, and is effectively implemented and maintained. Plan, establish, implement and maintain an audit programme. Select objective auditors, report results, take corrective actions, and retain documented information.", keys:["Planned audits","Audit programme","Objective auditors","Corrective actions","Audit records"] },
+      { num:"9.3.1", name:"Management Review — General", text:"<strong>Top management shall review the QMS at planned intervals</strong> to ensure its continuing suitability, adequacy, effectiveness and alignment with the strategic direction of the organization.", keys:["Planned review intervals","Suitability","Adequacy","Effectiveness","Strategic alignment"] },
+      { num:"9.3.2", name:"Management Review Inputs", text:"<strong>The management review shall consider:</strong> status of actions from previous reviews; changes in external and internal issues; QMS performance including customer satisfaction trends, quality objective achievement, process performance, nonconformities, audit results, and external provider performance; resource adequacy; risk and opportunity actions; and improvement opportunities.", keys:["Previous actions","Performance trends","Audit results","Resource adequacy","Improvement opportunities"] },
+      { num:"9.3.3", name:"Management Review Outputs", text:"<strong>Management review outputs must include decisions and actions</strong> related to opportunities for improvement, any need for changes to the QMS, and resource needs. Retain documented information as evidence of management review results.", keys:["Improvement decisions","QMS changes","Resource decisions","Documented results"] },
+    ]},
+    { name: "Clause 10 — Improvement", clauses: [
+      { num:"10.1", name:"General", text:"<strong>Determine and select opportunities for improvement</strong> and implement necessary actions to meet customer requirements and enhance customer satisfaction — including improving products and services, correcting or preventing undesired effects, and improving the performance and effectiveness of the QMS.", keys:["Improvement opportunities","Customer requirements","Customer satisfaction","QMS performance"] },
+      { num:"10.2", name:"Nonconformity and Corrective Action", text:"<strong>When a nonconformity occurs, react to it, evaluate the need for corrective action to eliminate root causes,</strong> implement actions needed, review their effectiveness, update risks and opportunities, and make QMS changes if necessary. Retain documented information on the nature of nonconformities and results of corrective actions.", keys:["React to nonconformity","Root cause elimination","Corrective action","Effectiveness review","Documented evidence"] },
+      { num:"10.3", name:"Continual Improvement", text:"<strong>Continually improve the suitability, adequacy and effectiveness of the QMS.</strong> Consider results of analysis and evaluation and outputs from management review to determine needs and opportunities for continual improvement to be addressed.", keys:["Suitability","Adequacy","Effectiveness","Analysis results","Management review outputs"] },
+    ]},
+  ]
+},
+
+"45001": {
+  label: "ISO 45001:2018",
+  title: "Occupational Health & Safety Management Systems",
+  color: "#8B2E16", light: "#FAEEE9",
+  groups: [
+    { name: "Clause 4 — Context of the Organization", clauses: [
+      { num:"4.1", name:"Understanding the Organization and its Context", text:"<strong>Determine external and internal issues relevant to the organization's purpose</strong> that affect its ability to achieve the intended outcomes of the OH&S management system. These include cultural, social, political, legal, financial and technological factors, as well as governance structures, policies and workforce characteristics.", keys:["External issues","Internal issues","OH&S context","Intended outcomes"] },
+      { num:"4.2", name:"Needs and Expectations of Workers and Other Interested Parties", text:"<strong>Determine interested parties relevant to the OH&S management system,</strong> their relevant needs and expectations, and which of these are or could become legal requirements and other requirements. Workers are a primary interested party given their direct exposure to OH&S risks.", keys:["Workers","Interested parties","Legal requirements","Needs & expectations"] },
+      { num:"4.3", name:"Determining the Scope of the OH&S Management System", text:"<strong>Determine the boundaries and applicability of the OH&S management system</strong> considering external and internal issues, requirements of workers and other interested parties, and planned or performed work-related activities. The scope must be available as documented information.", keys:["Boundaries","Applicability","Work activities","Documented scope"] },
+      { num:"4.4", name:"OH&S Management System", text:"<strong>Establish, implement, maintain and continually improve an OH&S management system,</strong> including all needed processes and their interactions, in accordance with the requirements of this standard.", keys:["Establish & implement","Maintain","Continual improvement","Process interactions"] },
+    ]},
+    { name: "Clause 5 — Leadership and Worker Participation", clauses: [
+      { num:"5.1", name:"Leadership and Commitment", text:"<strong>Top management must personally demonstrate leadership and commitment to the OH&S management system</strong> by taking overall responsibility for preventing injury and ill health, ensuring policy and objectives are established, integrating OH&S into business processes, providing resources, communicating importance, promoting continual improvement, protecting workers from reprisals for reporting, and ensuring worker consultation processes exist.", keys:["Overall responsibility","Policy & objectives","OH&S resources","Worker protection from reprisals","Consultation process"] },
+      { num:"5.2", name:"OH&S Policy", text:"<strong>Establish, implement and maintain an OH&S policy</strong> that commits to providing safe and healthy working conditions, provides a framework for OH&S objectives, fulfils legal and other requirements, eliminates hazards and reduces OH&S risks, continually improves, and commits to worker consultation and participation. The policy shall be documented, communicated, and available to interested parties.", keys:["Safe & healthy conditions","Legal requirements","Eliminate hazards","Continual improvement","Worker consultation","Documented & communicated"] },
+      { num:"5.3", name:"Organizational Roles, Responsibilities and Authorities", text:"<strong>Ensure responsibilities and authorities for all relevant OH&S roles are assigned, communicated and documented</strong> at all levels. Workers at each level assume responsibility for aspects of the OH&S system they control. Top management assigns responsibility for ensuring system conformance and reporting performance.", keys:["Role assignment","Communicated authorities","Documented roles","Worker responsibility","Performance reporting"] },
+      { num:"5.4", name:"Consultation and Participation of Workers", text:"<strong>Establish, implement and maintain a process for consultation and participation of workers at all levels,</strong> including non-managerial workers. Provide mechanisms, time, training and resources. Consult workers on hazard identification, risk assessment, policy development, objective setting, competence requirements, control measures, and incident investigation. Remove barriers to participation.", keys:["Worker consultation","Non-managerial participation","Hazard identification","Barrier removal","Training provided","Two-way dialogue"] },
+    ]},
+    { name: "Clause 6 — Planning", clauses: [
+      { num:"6.1.1", name:"Actions to Address Risks and Opportunities — General", text:"<strong>Determine the risks and opportunities to be addressed</strong> to give assurance the OH&S system achieves intended outcomes, prevent or reduce undesired effects, and achieve continual improvement. Consider hazards, OH&S risks, opportunities, and legal requirements. Assess risks associated with planned changes before implementation.", keys:["Risk determination","Opportunity identification","Change assessment","System assurance","Continual improvement"] },
+      { num:"6.1.2", name:"Hazard Identification and Assessment of Risks and Opportunities", text:"<strong>Establish, implement and maintain an ongoing, proactive hazard identification process</strong> covering: work organization and social factors (workload, hours, bullying), routine and non-routine activities, past incidents, potential emergency situations, all people at or near the workplace, design of work areas and processes, and changes to operations. Assess OH&S risks from identified hazards and assess opportunities to enhance OH&S performance.", keys:["Proactive hazard identification","Routine & non-routine activities","All persons at workplace","Emergency situations","Risk assessment","Opportunity assessment"] },
+      { num:"6.1.3", name:"Determination of Legal Requirements and Other Requirements", text:"<strong>Establish and maintain a process to determine and access up-to-date legal requirements and other requirements</strong> applicable to the organization's hazards and OH&S risks. Determine how these apply, communicate what needs to be communicated, and take them into account when establishing and maintaining the OH&S system. Keep documented information updated.", keys:["Legal requirements","Other requirements","Up-to-date access","Communication","Documented & updated"] },
+      { num:"6.1.4", name:"Planning Action", text:"<strong>Plan actions to address identified risks, opportunities, legal requirements, and emergency preparedness.</strong> Determine how to integrate and implement these actions into OH&S processes and evaluate their effectiveness. Consider the hierarchy of controls and account for best practices, technological options, and operational requirements.", keys:["Action planning","Hierarchy of controls","Integration","Effectiveness evaluation","Emergency preparedness"] },
+      { num:"6.2.1", name:"OH&S Objectives", text:"<strong>Establish OH&S objectives at relevant functions and levels</strong> to maintain and continually improve the OH&S system and performance. Objectives must be consistent with the OH&S policy, measurable where practicable, take into account applicable requirements and risk assessments, and be monitored, communicated and updated as appropriate.", keys:["Measurable objectives","Consistent with policy","Risk assessment input","Monitored","Communicated"] },
+      { num:"6.2.2", name:"Planning to Achieve OH&S Objectives", text:"<strong>Determine what will be done, what resources are required, who is responsible, when it will be completed, how results will be evaluated including monitoring indicators,</strong> and how the actions will be integrated into business processes. Maintain and retain documented information on objectives and plans.", keys:["What & who","Resources","Timeline","Indicators","Business process integration","Documented plans"] },
+    ]},
+    { name: "Clause 7 — Support", clauses: [
+      { num:"7.1", name:"Resources", text:"<strong>Determine and provide the resources needed</strong> for the establishment, implementation, maintenance and continual improvement of the OH&S management system — including human, natural, infrastructure, technology and financial resources.", keys:["Human resources","Infrastructure","Technology","Financial resources"] },
+      { num:"7.2", name:"Competence", text:"<strong>Determine the necessary competence of workers that affects OH&S performance.</strong> Ensure workers are competent — including the ability to identify hazards — based on appropriate education, training or experience. Take actions to acquire and maintain competence where gaps exist, evaluate effectiveness of actions, and retain documented information as evidence.", keys:["Hazard identification ability","Education & training","Competence gaps","Effectiveness evaluation","Competence records"] },
+      { num:"7.3", name:"Awareness", text:"<strong>Workers must be aware of the OH&S policy and objectives, their contribution to system effectiveness,</strong> implications of not conforming, relevant incidents and investigation outcomes, applicable hazards and risks, and — critically — their right to remove themselves from imminent and serious danger without undue consequences.", keys:["OH&S policy awareness","Right to remove from danger","Incident outcomes","Hazard awareness","Non-conformance consequences"] },
+      { num:"7.4.1", name:"Communication — General", text:"<strong>Establish, implement and maintain communication processes for internal and external communications</strong> relevant to the OH&S management system. Determine what, when, with whom, and how to communicate. Consider diversity aspects such as gender, language, culture, literacy and disability. Ensure communications are consistent, reliable, and retained as documented information.", keys:["Internal communication","External communication","Diversity considerations","Consistent information","Documented evidence"] },
+      { num:"7.4.2", name:"Internal Communication", text:"<strong>Internally communicate OH&S management system information across all levels and functions,</strong> including changes to the system. Ensure the communication process enables workers to contribute to continual improvement of the OH&S system.", keys:["Cross-level communication","System changes","Worker contribution","Continual improvement"] },
+      { num:"7.4.3", name:"External Communication", text:"<strong>Externally communicate OH&S management system information</strong> as established by the organization's communication processes and in accordance with legal requirements and other requirements.", keys:["External parties","Legal requirements","Other requirements","Communication process"] },
+      { num:"7.5.1", name:"Documented Information — General", text:"<strong>The OH&S management system shall include documented information required by this standard</strong> and any additional documented information the organization determines necessary for system effectiveness. The extent varies by organization size, type of activities, legal requirements, process complexity, and worker competence.", keys:["Required documentation","Necessary records","Legal fulfilment","Process complexity"] },
+      { num:"7.5.2", name:"Creating and Updating Documented Information", text:"<strong>When creating and updating documented information, ensure appropriate identification</strong> (title, date, author, reference number), format (language, software version, graphics) and media (paper, electronic), and that it is reviewed and approved for suitability and adequacy.", keys:["Identification","Format & media","Review & approval","Suitability","Adequacy"] },
+      { num:"7.5.3", name:"Control of Documented Information", text:"<strong>Control required documented information to ensure it is available, suitable for use, and adequately protected.</strong> Address distribution, access, retrieval, storage, preservation, version control, retention and disposition. Ensure workers and their representatives have access to relevant documented information.", keys:["Availability","Protection","Version control","Worker access","Retention"] },
+    ]},
+    { name: "Clause 8 — Operation", clauses: [
+      { num:"8.1.1", name:"Operational Planning and Control — General", text:"<strong>Plan, implement, control and maintain processes needed to meet OH&S requirements</strong> by establishing process criteria, implementing controls in accordance with those criteria, maintaining documented information to confirm processes were carried out as planned, and adapting work to workers. At multi-employer workplaces, coordinate the relevant parts of the OH&S system with other organizations.", keys:["Process criteria","Implemented controls","Documented evidence","Adapt work to workers","Multi-employer coordination"] },
+      { num:"8.1.2", name:"Eliminating Hazards and Reducing OH&S Risks", text:"<strong>Apply the hierarchy of controls to eliminate hazards and reduce OH&S risks</strong> in this order of preference: (1) Eliminate the hazard, (2) Substitute with less hazardous alternatives, (3) Use engineering controls and work reorganization, (4) Use administrative controls including training, (5) Use adequate personal protective equipment (PPE). Each level is less effective than the one before it.", keys:["Elimination first","Substitution","Engineering controls","Administrative controls","PPE last resort","Hierarchy of controls"] },
+      { num:"8.1.3", name:"Management of Change", text:"<strong>Establish a process for implementing and controlling planned temporary and permanent changes</strong> that impact OH&S performance — including changes to products, services, processes, workplace locations, work organization, working conditions, equipment, workforce, legal requirements, and knowledge about hazards. Review consequences of unintended changes and take mitigating action.", keys:["Planned changes","Temporary & permanent","New products & processes","Legal requirement changes","Unintended changes"] },
+      { num:"8.1.4", name:"Procurement", text:"<strong>Control procurement of products and services, coordinate with contractors to identify hazards and assess OH&S risks,</strong> and ensure outsourced functions and processes are controlled. Apply OH&S criteria for contractor selection. Ensure contractors and their workers meet OH&S management system requirements. Outsourcing arrangements must be consistent with legal requirements and other requirements.", keys:["Product & service procurement","Contractor coordination","Hazard identification","OH&S selection criteria","Outsourcing control"] },
+      { num:"8.2", name:"Emergency Preparedness and Response", text:"<strong>Establish, implement and maintain a process to prepare for and respond to potential emergency situations,</strong> including establishing planned responses with first aid provision, providing training for the response, periodically testing and exercising response capability, evaluating and revising the response after testing or actual emergencies, and communicating relevant information to all workers, contractors, visitors, emergency services and government authorities.", keys:["Emergency response plan","First aid provision","Training","Periodic testing","Evaluation & revision","Communicate to all parties"] },
+    ]},
+    { name: "Clause 9 — Performance Evaluation", clauses: [
+      { num:"9.1.1", name:"Monitoring, Measurement, Analysis and Performance Evaluation — General", text:"<strong>Establish, implement and maintain a process for monitoring, measurement, analysis and performance evaluation.</strong> Determine what to monitor including legal compliance, hazard-related activities, and progress towards objectives; determine methods, criteria, and timing; evaluate OH&S performance and system effectiveness; calibrate or verify measuring equipment; and retain documented information of results.", keys:["What to monitor","Monitoring methods","Performance criteria","Legal compliance","Calibrated equipment","Documented results"] },
+      { num:"9.1.2", name:"Evaluation of Compliance", text:"<strong>Establish, implement and maintain a process for evaluating compliance with legal requirements and other requirements.</strong> Determine frequency and method of evaluation, evaluate compliance and take action if needed, maintain knowledge of compliance status, and retain documented information of compliance evaluation results.", keys:["Compliance evaluation","Frequency & method","Action on non-compliance","Compliance status","Documented results"] },
+      { num:"9.2.1", name:"Internal Audit — General", text:"<strong>Conduct internal audits at planned intervals</strong> to determine whether the OH&S management system conforms to the organization's own requirements including the OH&S policy and objectives, and to the requirements of this standard, and is effectively implemented and maintained.", keys:["Planned intervals","Own requirements","Policy conformance","Standard requirements","Effective implementation"] },
+      { num:"9.2.2", name:"Internal Audit Programme", text:"<strong>Plan, establish, implement and maintain an audit programme</strong> including frequency, methods, responsibilities, consultation, planning requirements and reporting. Define audit criteria and scope. Select objective and impartial auditors. Report results to relevant managers and to workers. Take corrective actions. Retain documented information as evidence.", keys:["Audit programme","Frequency & methods","Objectivity & impartiality","Results to workers","Corrective actions","Audit records"] },
+      { num:"9.3", name:"Management Review", text:"<strong>Top management shall review the OH&S management system at planned intervals</strong> considering: previous review actions; changes in external and internal issues; extent to which policy and objectives have been met; OH&S performance trends including incidents, monitoring results, compliance evaluation, and audit results; worker consultation and participation; resource adequacy; and opportunities for continual improvement. Communicate relevant outputs to workers.", keys:["Performance trends","Incident data","Compliance results","Worker consultation","Resource adequacy","Communicate to workers"] },
+    ]},
+    { name: "Clause 10 — Improvement", clauses: [
+      { num:"10.1", name:"General", text:"<strong>Determine opportunities for improvement and implement necessary actions</strong> to achieve the intended outcomes of the OH&S management system. Improvement can include corrective action, continual improvement, breakthrough change, innovation and re-organization.", keys:["Improvement opportunities","Intended outcomes","Corrective action","Innovation"] },
+      { num:"10.2", name:"Incident, Nonconformity and Corrective Action", text:"<strong>Establish, implement and maintain a process for reporting, investigating and managing incidents and nonconformities.</strong> React in a timely manner; evaluate need for corrective action to eliminate root causes; review existing risk assessments; implement actions per hierarchy of controls; assess new risks before acting; review effectiveness; and make system changes if necessary. Retain and communicate documented information to workers.", keys:["Timely reaction","Root cause elimination","Risk assessment review","Hierarchy of controls","Effectiveness review","Communicate to workers"] },
+      { num:"10.3", name:"Continual Improvement", text:"<strong>Continually improve the suitability, adequacy and effectiveness of the OH&S management system</strong> by enhancing OH&S performance, promoting a safety culture, promoting worker participation in improvement actions, communicating results of continual improvement to workers, and maintaining and retaining documented information as evidence.", keys:["Safety culture","Worker participation","Communicate improvement results","Enhance OH&S performance","Documented evidence"] },
+    ]},
+  ]
+},
+
+"21001": {
+  label: "ISO 21001:2018",
+  title: "Educational Organizations Management System",
+  color: "#1A5C3A", light: "#E9F5EE",
+  groups: [
+    { name: "Clause 4 — Context of the Organization", clauses: [
+      { num:"4.1", name:"Understanding the Organization and its Context", text:"<strong>The educational organization shall determine external and internal issues</strong> relevant to its purpose that affect its ability to achieve the intended outcomes of its EOMS. This includes regulatory frameworks, societal expectations, learner demographics, technological change, and the organization's own culture and strategic direction.", keys:["External issues","Internal issues","Regulatory frameworks","Learner demographics","Educational context"] },
+      { num:"4.2", name:"Needs and Expectations of Learners and Other Interested Parties", text:"<strong>Determine relevant interested parties</strong> — including learners, parents, staff, employers, regulatory bodies, and the wider community — and understand their specific needs and expectations from the educational organization. Monitor and review this information regularly to keep the EOMS aligned.", keys:["Learners","Parents","Employers","Regulatory bodies","Needs & expectations","Monitor & review"] },
+      { num:"4.3", name:"Determining the Scope of the EOMS", text:"<strong>Determine the boundaries and applicability of the Educational Organization Management System (EOMS),</strong> considering external and internal issues, interested party requirements, and the educational products and services offered. Document the scope and justify any exclusions.", keys:["EOMS boundaries","Programme applicability","Documented scope","Justified exclusions"] },
+      { num:"4.4", name:"EOMS and its Processes", text:"<strong>Establish, implement, maintain and continually improve the EOMS</strong> including all needed processes and their interactions. Determine inputs, outputs, sequence and interaction of processes, resources, responsibilities, and risks. Retain documented information to support process operation.", keys:["Establish & implement","Process interactions","Resources","Responsibilities","Documented information"] },
+      { num:"4.5", name:"Determining Specific Needs of Learners", text:"<strong>Identify the specific needs of learners,</strong> including those with special educational needs, disabilities, or particular learning requirements. Ensure the EOMS accommodates and addresses individual learner needs to provide equitable access to quality education for all.", keys:["Special educational needs","Disabilities","Individual learning needs","Equitable access","Inclusive education"] },
+    ]},
+    { name: "Clause 5 — Leadership", clauses: [
+      { num:"5.1", name:"Leadership and Commitment", text:"<strong>Top management shall demonstrate leadership and commitment to the EOMS</strong> by taking accountability for its effectiveness, ensuring educational policy and objectives are established and compatible with context and strategic direction, integrating EOMS requirements into the organization's processes, providing resources, promoting the process approach, and supporting improvement.", keys:["Top management accountability","Educational policy","EOMS integration","Resource provision","Process approach"] },
+      { num:"5.2", name:"Policy", text:"<strong>Establish, implement and maintain an educational policy</strong> appropriate to the organization's purpose and context that supports its strategic direction, provides a framework for setting educational objectives, commits to satisfying applicable requirements, and commits to continual improvement of the EOMS.", keys:["Educational policy","Strategic direction","Objective framework","Applicable requirements","Continual improvement"] },
+      { num:"5.3", name:"Organizational Roles, Responsibilities and Authorities", text:"<strong>Assign, communicate and ensure understanding of responsibilities and authorities</strong> for all relevant roles in the EOMS across academic, administrative and support functions. Staff must know what they are responsible for and have the authority to act accordingly to ensure EOMS conformance and effective process delivery.", keys:["Role assignment","Authority","EOMS conformance","Process delivery","Communicated responsibilities"] },
+    ]},
+    { name: "Clause 6 — Planning", clauses: [
+      { num:"6.1", name:"Actions to Address Risks and Opportunities", text:"<strong>Determine risks and opportunities relevant to the EOMS intended outcomes</strong> — including risks to learner outcomes, organizational reputation, and educational delivery — and plan actions to address them. Actions shall be proportionate to the potential impact on educational conformity and learner satisfaction.", keys:["Educational risks","Learner outcome risks","Reputation risks","Proportionate actions"] },
+      { num:"6.2", name:"Educational Objectives and Planning to Achieve Them", text:"<strong>Establish measurable educational objectives at relevant functions and levels,</strong> consistent with the educational policy and taking into account applicable requirements and learner satisfaction. Determine what will be done, what resources are required, who is responsible, the timeline, and how results will be evaluated.", keys:["Measurable objectives","Educational policy alignment","Learner satisfaction","Action plans","Resource planning","Evaluation"] },
+      { num:"6.3", name:"Planning of Changes", text:"<strong>When changes to the EOMS are needed — such as new campuses, curriculum revisions, or staffing changes — carry them out in a planned manner,</strong> considering the purpose and potential consequences of changes, EOMS integrity, availability of resources, and reallocation of responsibilities.", keys:["Planned changes","Consequence assessment","EOMS integrity","Resource reallocation"] },
+    ]},
+    { name: "Clause 7 — Support", clauses: [
+      { num:"7.1", name:"Resources", text:"<strong>Determine and provide the people, infrastructure, environment, and knowledge</strong> required to establish, implement, maintain and continually improve the EOMS — including classrooms, libraries, laboratories, technology, qualified staff, and the financial resources to sustain quality educational delivery.", keys:["Teaching resources","Infrastructure","Technology","Libraries & labs","Financial resources"] },
+      { num:"7.2", name:"Competence", text:"<strong>Determine and ensure the competence of all educational personnel</strong> including teachers, administrators, and support staff. Competence shall be based on appropriate education, training or experience. Take actions to acquire necessary competence where gaps exist, evaluate effectiveness, and retain evidence of competence including qualifications and continued professional development records.", keys:["Teacher qualifications","Continued professional development","Competence gaps","Effectiveness evaluation","CPD records"] },
+      { num:"7.3", name:"Awareness", text:"<strong>Ensure all persons doing work under the organization's control are aware</strong> of the educational policy, relevant objectives, their contribution to EOMS effectiveness, and the implications of not conforming to EOMS requirements. Learner orientation programmes and regular staff briefings support this requirement.", keys:["Policy awareness","Objective awareness","EOMS contribution","Learner orientation","Staff briefings"] },
+      { num:"7.4", name:"Communication", text:"<strong>Determine all internal and external communications relevant to the EOMS,</strong> specifying what will be communicated, when, with whom, and how — covering academic progress reporting, parent communications, learner feedback processes, staff briefings, and regulatory submissions.", keys:["Parent communication","Academic reporting","Learner feedback","Staff briefings","Regulatory submissions"] },
+      { num:"7.5", name:"Documented Information", text:"<strong>Create, control and maintain educational documentation</strong> — including syllabi, curriculum maps, assessment frameworks, and learning outcome records — to ensure consistent, traceable educational delivery. Ensure documents are identified, formatted, reviewed, approved, protected, and accessible when needed.", keys:["Syllabi","Curriculum maps","Assessment records","Learning outcomes","Document control"] },
+    ]},
+    { name: "Clause 8 — Operation", clauses: [
+      { num:"8.1", name:"Operational Planning and Control", text:"<strong>Plan, implement and control all processes needed to deliver educational services,</strong> establishing criteria for processes and acceptance of outputs, determining resources needed, implementing controls, and maintaining documented information to confirm processes were carried out as planned. This covers the full academic delivery cycle from planning through to assessment.", keys:["Process criteria","Acceptance criteria","Academic delivery","Documented evidence","Change control"] },
+      { num:"8.2", name:"Requirements for Educational Products and Services", text:"<strong>Determine and review the requirements of educational programmes</strong> — including accreditation standards, curriculum requirements, learner prerequisites, regulatory requirements, and community expectations — before and during delivery. Ensure the organization can meet the claims it makes about its educational offerings.", keys:["Accreditation standards","Curriculum requirements","Learner prerequisites","Regulatory requirements","Meeting claims"] },
+      { num:"8.3", name:"Design and Development of Educational Programmes", text:"<strong>Apply a structured design and development process to educational programmes, learning materials, and assessments,</strong> with defined inputs (learning objectives, stakeholder needs, regulatory requirements), controls (peer review, Principal approval, academic committee sign-off), outputs (lesson plans, assessments, teaching materials), and change management for curriculum updates.", keys:["Programme design","Learning objectives","Peer review","Academic approval","Lesson plans","Assessment design"] },
+      { num:"8.4", name:"Control of Externally Provided Educational Processes, Products and Services", text:"<strong>Manage and monitor all externally provided educational services</strong> — such as extracurricular providers, specialist tutors, online learning platforms, canteen services, transport contractors, and partner institutions — through evaluation, selection, and ongoing monitoring to ensure they meet the organization's quality and safety standards.", keys:["External providers","Extracurricular providers","Transport contractors","Canteen services","Evaluation & monitoring"] },
+      { num:"8.5", name:"Provision of Educational Products and Services", text:"<strong>Carry out educational delivery under controlled conditions,</strong> ensuring lesson plans are followed, learning environments are suitable, learner progress is tracked, outcomes are measured, assessment is consistent, learner records are maintained, and support services are available for learners with specific needs.", keys:["Controlled delivery","Lesson plan adherence","Progress tracking","Assessment consistency","Learner records","Support services"] },
+      { num:"8.6", name:"Release of Educational Outputs", text:"<strong>Define criteria and processes for determining when learners have successfully completed a programme</strong> — including assessment standards, pass criteria, mark verification, moderation processes, certification procedures, and reporting of results to learners and relevant parties.", keys:["Assessment criteria","Pass standards","Moderation","Certification","Results reporting"] },
+      { num:"8.7", name:"Control of Nonconforming Educational Outputs", text:"<strong>Identify and manage cases where educational outputs do not meet requirements,</strong> such as students not achieving learning outcomes, curriculum not being delivered as planned, or assessment processes failing. Implement intervention, remedial teaching, or alternative learning pathways as appropriate.", keys:["Learning outcome gaps","Curriculum non-delivery","Student intervention","Remedial teaching","Alternative pathways"] },
+    ]},
+    { name: "Clause 9 — Performance Evaluation", clauses: [
+      { num:"9.1.1", name:"Monitoring, Measurement, Analysis and Evaluation — General", text:"<strong>Monitor and measure educational performance continuously</strong> — tracking learning outcomes, learner satisfaction, teacher effectiveness, programme quality, and process performance — and use data for informed decisions. Determine what to monitor, methods to use, when to measure, and when to analyse and evaluate results. Retain documented information as evidence.", keys:["Learning outcomes","Learner satisfaction","Teacher effectiveness","Performance data","Informed decisions"] },
+      { num:"9.1.2", name:"Learner Satisfaction", text:"<strong>Monitor learner perceptions of the degree to which their needs and expectations have been fulfilled.</strong> Determine methods for obtaining, monitoring and reviewing this information — such as learner surveys, parent feedback, student focus groups, and review of complaints and compliments.", keys:["Learner perceptions","Parent feedback","Student surveys","Focus groups","Complaints review"] },
+      { num:"9.1.3", name:"Analysis and Evaluation", text:"<strong>Analyse and evaluate data from monitoring and measurement</strong> to evaluate conformity of educational services, degree of learner satisfaction, EOMS performance and effectiveness, effectiveness of planning and risk actions, external provider performance, and need for EOMS improvements.", keys:["Educational conformity","Learner satisfaction data","EOMS effectiveness","Provider performance","Improvement needs"] },
+      { num:"9.2", name:"Internal Audit", text:"<strong>Conduct planned internal audits of the EOMS</strong> to verify that processes are implemented effectively and conform to the organization's requirements and this standard. Plan an audit programme, select objective auditors, report results to management, take corrective actions without undue delay, and retain documented information.", keys:["Planned audits","EOMS conformance","Objective auditors","Corrective actions","Audit records"] },
+      { num:"9.3", name:"Management Review", text:"<strong>Top management must periodically review the EOMS</strong> to ensure it remains suitable, adequate, and effective — considering previous review actions, changes in context, EOMS performance including learner satisfaction trends and audit results, resource adequacy, and opportunities for improvement. Retain documented evidence of management review results.", keys:["Suitability & adequacy","Learner satisfaction trends","Audit results","Resource adequacy","Improvement opportunities"] },
+    ]},
+    { name: "Clause 10 — Improvement", clauses: [
+      { num:"10.1", name:"General", text:"<strong>Determine and select opportunities for improvement</strong> and implement necessary actions to meet learner requirements and enhance learner satisfaction — including improving educational programmes, correcting or preventing undesired effects, and improving the performance and effectiveness of the EOMS.", keys:["Improvement opportunities","Learner requirements","Learner satisfaction","EOMS performance"] },
+      { num:"10.2", name:"Nonconformity and Corrective Action", text:"<strong>When a nonconformity occurs, react to it, evaluate the need for corrective action to eliminate root causes,</strong> implement actions needed, review their effectiveness, update risks and opportunities, and make EOMS changes if necessary. Retain documented information on the nature of nonconformities and results of corrective actions.", keys:["Nonconformity reaction","Root cause elimination","Corrective action","Effectiveness review","Documented evidence"] },
+      { num:"10.3", name:"Continual Improvement of EOMS", text:"<strong>Continually improve the suitability, adequacy and effectiveness of the EOMS</strong> by acting on data, learner feedback, audit findings, and management review outputs. Link improvement goals to learner outcomes and stakeholder satisfaction, and retain documented information as evidence of continual improvement.", keys:["Suitability","Adequacy","Effectiveness","Learner feedback","Audit findings","Evidence of improvement"] },
+    ]},
+  ]
+}
+
+};
+
+function showStandard(code) {
+  var std = STANDARDS[code];
+  var c = std.color;
+  var l = std.light;
+  var html = '';
+
+  html += '<div class="std-header">';
+  html += '<div class="std-header-bar" style="background:' + c + ';"></div>';
+  html += '<div><h2>' + std.label + '</h2><span>' + std.title + '</span></div>';
+  html += '</div>';
+
+  std.groups.forEach(function(group) {
+    html += '<div class="clause-group">';
+    html += '<div class="group-label" style="color:' + c + ';background:' + l + ';">' + group.name + '</div>';
+
+    group.clauses.forEach(function(cl, idx) {
+      var id = 'cl-' + code + '-' + group.name.replace(/\s/g,'') + '-' + idx;
+      html += '<div class="clause-item" id="' + id + '" onclick="toggleClause(\'' + id + '\')">';
+      html += '<div class="clause-trigger">';
+      html += '<span class="clause-num" style="background:' + c + ';">' + cl.num + '</span>';
+      html += '<span class="clause-name">' + cl.name + '</span>';
+      html += '<span class="clause-arrow">&#8964;</span>';
+      html += '</div>';
+      html += '<div class="clause-body">';
+      html += '<div class="synopsis-box" style="background:' + l + ';border-color:' + c + ';">';
+      html += '<div class="synopsis-tag" style="color:' + c + ';">Synopsis</div>';
+      html += '<div class="synopsis-text">' + cl.text + '</div>';
+      html += '<div class="tags">';
+      cl.keys.forEach(function(k) {
+        html += '<span class="tag" style="color:' + c + ';border-color:' + c + ';">' + k + '</span>';
+      });
+      html += '</div></div></div></div>';
+    });
+
+    html += '</div>';
+  });
+
+  document.getElementById('detail-content').innerHTML = html;
+  document.getElementById('page-home').classList.remove('active');
+  document.getElementById('page-detail').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toggleClause(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var isOpen = el.classList.contains('open');
+  // close all
+  var all = document.querySelectorAll('.clause-item.open');
+  for (var i = 0; i < all.length; i++) {
+    all[i].classList.remove('open');
+  }
+  if (!isOpen) {
+    el.classList.add('open');
+    setTimeout(function() {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 150);
+  }
+}
+
+function goHome() {
+  document.getElementById('page-detail').classList.remove('active');
+  document.getElementById('page-home').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// keyboard support
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Enter' && document.activeElement.classList.contains('std-card')) {
+    document.activeElement.click();
+  }
+});
+</script>
+</body>
+</html>
+<script>
+// ── Download / Save prevention ──────────────────────────────────────────────
+
+// Block right-click context menu
+document.addEventListener('contextmenu', function(e) { e.preventDefault(); return false; });
+
+// Block Ctrl+S / Cmd+S, Ctrl+P / Cmd+P, Ctrl+U (view source), Ctrl+A (select all)
+document.addEventListener('keydown', function(e) {
+  var key = e.key ? e.key.toLowerCase() : '';
+  var ctrl = e.ctrlKey || e.metaKey;
+  if (ctrl && (key === 's' || key === 'p' || key === 'u' || key === 'a')) {
+    e.preventDefault();
+    return false;
+  }
+  if (e.keyCode === 123) { e.preventDefault(); return false; } // F12
+});
+
+// Block drag to save
+document.addEventListener('dragstart', function(e) { e.preventDefault(); return false; });
+
+// Block print via window.print()
+window.onbeforeprint = function() { return false; };
+</script>
